@@ -1,0 +1,175 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "status",
+        "example": "ok"
+      },
+      "question": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "question",
+        "example": "Will it rain in Paris?"
+      },
+      "slug": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "slug",
+        "example": "rain-paris"
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "url",
+        "example": "https://polymarket.com/market/rain-paris"
+      },
+      "outcomes": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "outcomes",
+        "example": [
+          "Yes",
+          "No"
+        ]
+      },
+      "prices": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "prices",
+        "example": [
+          0.62,
+          0.38
+        ]
+      },
+      "leadingOutcome": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "leadingOutcome",
+        "example": "Yes"
+      },
+      "leadingProbabilityPct": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "leadingProbabilityPct",
+        "example": 62
+      },
+      "volumeUsd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "volumeUsd",
+        "example": 1000.5
+      },
+      "liquidityUsd": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "liquidityUsd",
+        "example": 50
+      },
+      "endDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "endDate",
+        "example": null
+      },
+      "closed": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "closed",
+        "example": false
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "status",
+          "question",
+          "slug",
+          "url",
+          "outcomes",
+          "prices",
+          "leadingOutcome",
+          "leadingProbabilityPct",
+          "volumeUsd",
+          "liquidityUsd",
+          "endDate",
+          "closed"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "status": {
+            "label": "status"
+          },
+          "question": {
+            "label": "question"
+          },
+          "slug": {
+            "label": "slug"
+          },
+          "url": {
+            "label": "url"
+          },
+          "outcomes": {
+            "label": "outcomes"
+          },
+          "prices": {
+            "label": "prices"
+          },
+          "leadingOutcome": {
+            "label": "leadingOutcome"
+          },
+          "leadingProbabilityPct": {
+            "label": "leadingProbabilityPct"
+          },
+          "volumeUsd": {
+            "label": "volumeUsd"
+          },
+          "liquidityUsd": {
+            "label": "liquidityUsd"
+          },
+          "endDate": {
+            "label": "endDate"
+          },
+          "closed": {
+            "label": "closed"
+          }
+        }
+      }
+    }
+  }
+}

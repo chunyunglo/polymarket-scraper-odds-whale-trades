@@ -1,0 +1,75 @@
+{
+  "name": "polymarket-scraper-odds-whale-trades",
+  "description": "Get live Polymarket market odds, large whale trades and trader leaderboards as clean JSON from Polymarket's free public APIs. No code needed, built for AI agents.",
+  "pricing": {
+    "event": "query",
+    "title": "Polymarket query",
+    "usd": 0.005,
+    "per": "run"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "title": "Mode",
+        "type": "string",
+        "enum": [
+          "marketOdds",
+          "whaleTrades",
+          "leaderboard"
+        ],
+        "default": "marketOdds",
+        "description": "marketOdds returns current prices and implied probabilities of active markets; whaleTrades returns recent large trades; leaderboard returns top traders by profit or volume."
+      },
+      "query": {
+        "title": "Market search text",
+        "type": "string",
+        "description": "Only used in marketOdds mode. Words that must all appear in the market question or slug, case-insensitive, max 200 characters. Leave empty for the highest-volume active markets."
+      },
+      "limit": {
+        "title": "Max rows",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 10,
+        "description": "Maximum number of rows to return, 1 to 100."
+      },
+      "minTradeUsd": {
+        "title": "Minimum trade size (USD)",
+        "type": "integer",
+        "minimum": 100,
+        "maximum": 10000000,
+        "default": 10000,
+        "description": "Only used in whaleTrades mode. Smallest trade value in US dollars to count as a whale trade, 100 to 10,000,000."
+      },
+      "leaderboardPeriod": {
+        "title": "Leaderboard period",
+        "type": "string",
+        "enum": [
+          "DAY",
+          "WEEK",
+          "MONTH",
+          "ALL"
+        ],
+        "default": "WEEK",
+        "description": "Only used in leaderboard mode. Time window of the ranking."
+      },
+      "leaderboardOrderBy": {
+        "title": "Leaderboard order",
+        "type": "string",
+        "enum": [
+          "PNL",
+          "VOL"
+        ],
+        "default": "PNL",
+        "description": "Only used in leaderboard mode. PNL ranks by profit, VOL ranks by traded volume."
+      },
+      "offlineData": {
+        "title": "Pre-fetched API data (optional)",
+        "type": "array",
+        "description": "Advanced. A JSON array of Polymarket API objects (markets, trades or leaderboard entries) to parse instead of calling the API. Leave as [] for live data."
+      }
+    },
+    "required": []
+  }
+}

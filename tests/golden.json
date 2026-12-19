@@ -1,0 +1,14 @@
+[
+ {"input": {"mode": "marketOdds", "offlineData": [{"question": "Will it rain in Paris?", "slug": "rain-paris", "outcomes": "[\"Yes\",\"No\"]", "outcomePrices": "[\"0.62\",\"0.38\"]", "volumeNum": 1000.5, "liquidityNum": 50, "closed": false}, {"question": "Will Bitcoin hit 200k?", "slug": "btc-200k", "outcomes": ["Yes", "No"], "outcomePrices": ["0.1", "0.9"], "volumeNum": 5000, "closed": false}]},
+  "expected": {"rows": 2, "equals": [{"status": "ok", "question": "Will it rain in Paris?", "leadingOutcome": "Yes", "leadingProbabilityPct": 62.0}], "contains": [{"url": "polymarket.com/market/rain-paris"}]}},
+ {"input": {"mode": "marketOdds", "query": "bitcoin", "offlineData": [{"question": "Will it rain in Paris?", "slug": "rain-paris", "outcomes": ["Yes", "No"], "outcomePrices": ["0.62", "0.38"]}, {"question": "Will Bitcoin hit 200k?", "slug": "btc-200k", "outcomes": ["Yes", "No"], "outcomePrices": ["0.1", "0.9"], "volumeNum": 5000}]},
+  "expected": {"rows": 1, "equals": [{"status": "ok", "question": "Will Bitcoin hit 200k?", "leadingOutcome": "No", "leadingProbabilityPct": 90.0, "volumeUsd": 5000.0}]}},
+ {"input": {"mode": "marketOdds", "query": "zzzzz", "offlineData": [{"question": "Will it rain in Paris?", "slug": "rain-paris", "outcomes": ["Yes", "No"], "outcomePrices": ["0.62", "0.38"]}]},
+  "expected": {"rows": 1, "equals": [{"status": "not_found"}]}},
+ {"input": {"mode": "whaleTrades", "minTradeUsd": 1000, "offlineData": [{"side": "BUY", "outcome": "Yes", "size": 20000, "price": 0.5, "timestamp": 1700000000, "title": "Will it rain in Paris?", "slug": "rain-paris", "transactionHash": "0xabc"}, {"side": "SELL", "outcome": "No", "size": 100, "price": 0.5, "timestamp": 1700000100, "title": "Small trade", "slug": "small", "transactionHash": "0xdef"}]},
+  "expected": {"rows": 1, "equals": [{"status": "ok", "side": "BUY", "valueUsd": 10000.0, "tradeTime": "2023-11-14T22:13:20Z", "market": "Will it rain in Paris?"}]}},
+ {"input": {"mode": "leaderboard", "limit": 5, "offlineData": [{"rank": "1", "userName": "alice", "pnl": 1234.5, "vol": 99999}, {"rank": "2", "userName": "bob", "pnl": 100, "vol": 5000}]},
+  "expected": {"rows": 2, "equals": [{"status": "ok", "rank": 1, "userName": "alice", "pnlUsd": 1234.5, "volumeUsd": 99999.0}]}},
+ {"input": {"mode": "marketOdds", "limit": 1, "offlineData": [{"question": "A?", "slug": "a", "outcomes": ["Yes", "No"], "outcomePrices": ["0.3", "0.7"]}, {"question": "B?", "slug": "b", "outcomes": ["Yes", "No"], "outcomePrices": ["0.5", "0.5"]}]},
+  "expected": {"rows": 1, "equals": [{"question": "A?", "leadingOutcome": "No"}]}}
+]
