@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of Polymarket Scraper: Odds, Whale Trades & Leaderboard",
+  "description": "Get live Polymarket market odds, large whale trades and trader leaderboards as clean JSON from Polymarket's free public APIs. No code needed, built for AI agents.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "One row per processed input",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
